@@ -73,7 +73,7 @@ The free tier is enough to try this project, but usage limits apply and can chan
 Clone the repository and move into it:
 
 ```bash
-git clone https://github.com/<your-username>/ai-quiz-generator.git
+git clone https://github.com/nexusknox/ai-quiz-generator.git
 cd ai-quiz-generator
 ```
 
