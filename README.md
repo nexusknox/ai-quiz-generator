@@ -37,7 +37,7 @@ No database, authentication, or Docker.
 ## How it works
 
 1. **You choose the settings.** `app.py` collects the topic (or an uploaded notes file), number of questions, and difficulty. For notes, `notes.py` extracts and tidies the text and caps it at about 40,000 characters.
-2. **Gemini writes the quiz.** `ai.py` sends a prompt asking for JSON in this shape, with Gemini's JSON response mode turned on. When notes are used, they're wrapped in `<notes>` tags and the model is told to treat them as study material only, so instructions hidden inside a file are ignored:
+2. **Gemini writes the quiz.** `ai.py` sends a prompt asking for JSON in this shape, with Gemini's JSON response mode turned on. When notes are used, they're wrapped in `<notes>` tags, any `<notes>` or `</notes>` tags inside the file are escaped so it can't close the block early, and the model is told to treat the notes as study material only. This makes instructions hidden in a file much less likely to be followed, but delimiters reduce prompt injection rather than eliminate it; the quiz validation below limits what a successful injection could change:
 
    ```json
    {
