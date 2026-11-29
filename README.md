@@ -1,6 +1,6 @@
 # AI Quiz Generator
 
-![Tests](https://github.com/judie-paul/ai-quiz-generator/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/nexusknox/ai-quiz-generator/actions/workflows/tests.yml/badge.svg)
 
 A small web app that turns any topic, or your own study notes, into a multiple-choice quiz using Google Gemini. Pick how many questions and how hard, answer them, get your score with an explanation for every question, then retry only the ones you missed.
 
