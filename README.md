@@ -16,7 +16,7 @@ Built with Python and Streamlit as a beginner-friendly example of calling an LLM
 - Answer in the browser and submit when you're done (all questions must be answered)
 - See your score, which questions you got right or wrong, the correct answers, and explanations
 - **Retry missed questions:** retake just the questions you got wrong, with the options reshuffled, as many rounds as you need
-- **Download results** as a CSV (question, your answer, correct answer, result, explanation)
+- **Download results** as a CSV (question, your answer, correct answer, result, explanation). Cells that a spreadsheet would treat as a formula (starting with `=`, `+`, `-` or `@`) are prefixed with `'` so they open as plain text
 - Start a new quiz at any time
 - Safe handling of AI output: invalid JSON, missing fields, wrong option counts, duplicate options, and answers that don't match an option are caught, and invalid questions are skipped rather than crashing the app
 - Clear error messages for a missing or invalid API key, rate limits, unavailable models, and network problems

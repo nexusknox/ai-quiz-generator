@@ -27,6 +27,21 @@ def missed_questions(quiz: list[dict], answers: list[str | None], shuffle: bool 
     return missed
 
 
+# Spreadsheet apps treat cells starting with these characters as formulas.
+_FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _safe_cell(value: object) -> object:
+    """Prefix text that a spreadsheet would run as a formula (CSV injection).
+
+    Quiz text comes from the AI, which can be steered by uploaded notes, so it is not
+    trusted. The leading apostrophe makes Excel and Google Sheets show it as plain text.
+    """
+    if isinstance(value, str) and value.startswith(_FORMULA_START):
+        return "'" + value
+    return value
+
+
 def results_csv(topic: str, quiz: list[dict], answers: list[str | None]) -> str:
     """Build a CSV of the quiz results for download."""
     buffer = io.StringIO()
@@ -34,5 +49,6 @@ def results_csv(topic: str, quiz: list[dict], answers: list[str | None]) -> str:
     writer.writerow(["topic", "number", "question", "your_answer", "correct_answer", "result", "explanation"])
     for i, (q, a) in enumerate(zip(quiz, answers), start=1):
         result = "correct" if a == q["correct_answer"] else "wrong"
-        writer.writerow([topic, i, q["question"], a or "", q["correct_answer"], result, q["explanation"]])
+        row = [topic, i, q["question"], a or "", q["correct_answer"], result, q["explanation"]]
+        writer.writerow([_safe_cell(cell) for cell in row])
     return buffer.getvalue()
