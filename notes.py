@@ -10,6 +10,10 @@ SUPPORTED_TYPES = ["pdf", "txt", "md"]
 # Keep prompts a sensible size. Roughly 8,000 words of notes is plenty for a quiz.
 MAX_NOTES_CHARS = 40_000
 MIN_NOTES_CHARS = 200
+# Keep in step with maxUploadSize in .streamlit/config.toml. Checked here too so a large
+# file is refused before the PDF parser spends time on it.
+MAX_UPLOAD_MB = 10
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
 
 class NotesError(Exception):
@@ -43,6 +47,8 @@ def extract_notes(filename: str, data: bytes) -> tuple[str, bool]:
     extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if extension not in SUPPORTED_TYPES:
         raise NotesError(f"Unsupported file type. Upload one of: {', '.join(SUPPORTED_TYPES)}.")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise NotesError(f"This file is larger than {MAX_UPLOAD_MB} MB. Upload a smaller file.")
 
     raw = _read_pdf(data) if extension == "pdf" else _read_text(data)
 

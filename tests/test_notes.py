@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from notes import MAX_NOTES_CHARS, NotesError, extract_notes
+from notes import MAX_NOTES_CHARS, MAX_UPLOAD_BYTES, NotesError, extract_notes
 
 SAMPLE = "Photosynthesis turns light energy into chemical energy. " * 10
 
@@ -40,3 +40,9 @@ def test_reads_pdf():
 def test_rejects_broken_pdf():
     with pytest.raises(NotesError):
         extract_notes("broken.pdf", b"%PDF-1.4 this is not really a pdf")
+
+
+def test_oversized_upload_is_rejected_before_parsing():
+    too_big = b"a" * (MAX_UPLOAD_BYTES + 1)
+    with pytest.raises(NotesError, match="10 MB"):
+        extract_notes("huge.pdf", too_big)  # rejected on size, so the PDF parser never runs

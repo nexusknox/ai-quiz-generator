@@ -9,7 +9,7 @@ Built with Python and Streamlit as a beginner-friendly example of calling an LLM
 ## Features
 
 - Generate a quiz on any topic you type in
-- **Quiz from your notes:** upload a text-based PDF, `.txt` or `.md` file and every question is drawn from that material only
+- **Quiz from your notes:** upload a text-based PDF, `.txt` or `.md` file (up to 10 MB) and every question is drawn from that material only
 - Choose 3 to 10 questions
 - Choose a difficulty: Easy, Medium, or Hard
 - Every question has 4 options, one correct answer, and a short explanation
