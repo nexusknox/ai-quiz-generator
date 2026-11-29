@@ -1,0 +1,3 @@
+[server]
+# Megabytes. Keep in step with MAX_UPLOAD_MB in notes.py.
+maxUploadSize = 10
